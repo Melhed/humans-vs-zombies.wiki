@@ -13,6 +13,20 @@
 | **GET**         | `/game/<game_id>/chat` | An id for a specific game                          |                            |                                                      | A list of chat messages for a specific game | 400 Bad Request: if given id is null 404 Not Found: if the given game id goes not match any in the database                                                                                                   |
 | **POST**        | `/game/<game_id>/chat` | An id for a specific game                          |                            | Adds a chat to the database                          | An instance of the added game               | 400 Bad Request: if given id is null 404 Not Found: if the given game id goes not match any in the database                                                                                                   |
 
+## User
+
+| Endpoint method | Endpoint path     | Required and accepted headers  | Accepted parameters        | Expected changes to the data      | Possible responses and their meanings | Possible error cases with explanation                                                                            |
+|-----------------|-------------------|--------------------------------|----------------------------|-----------------------------------|---------------------------------------|------------------------------------------------------------------------------------------------------------------|
+| **GET**         | `/user`           |                                |                            |                                   | A list of all users                   |                                                                                                                  |
+| **GET**         | `/user/<user_id>` | An id for a specific user      |                            |                                   | A user with the given id              | 400 Bad Request: if the given id is null 404 Not Found: if the given user id does not match any in the database  |
+| **GET**         | `/user/info`      |                                |                            |                                   |                                       |                                                                                                                  |
+| **GET**         | `/user/principal` |                                |                            |                                   |                                       |                                                                                                                  |
+| **GET**         | `/user/current`   |                                |                            |                                   |                                       |                                                                                                                  |
+| **POST**        | `/user`           |                                | Request body of a userDTO. | Add a user to the database        |                                       |                                                                                                                  |
+| **POST**        | `/user/register`  |                                |                            |                                   |                                       |                                                                                                                  |
+| **PUT**         | `/user/<user_id>` |                                | Request body of a userDTO. | Update the user with the given id |                                       |                                                                                                                  |
+| **DELETE**      | `/user/<user_id>` | An id the for a specific game. |                            | Delete the user with the given id |                                       |                                                                                                                  |
+
 ## Player
 
 
