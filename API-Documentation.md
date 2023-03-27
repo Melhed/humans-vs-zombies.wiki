@@ -32,6 +32,14 @@
 
 ## Kill
 
+| Endpoint method | Endpoint path                    | Required and accepted headers                       | Accepted parameters        | Expected changes to the data      | Possible responses and their meanings | Possible error cases with explanation                                                                                             |
+|-----------------|----------------------------------|-----------------------------------------------------|----------------------------|-----------------------------------|---------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------|
+| **GET**         | `/game/<game_id>/kill`           | An id for a specific game                           |                            |                                   | A list of all kills                   | 400 Bad Request: if the given id is null 404 Not Found: if the given game id does not match any in the database                   |
+| **GET**         | `/game/<game_id>/kill/<kill_id>` | An id for a specific game An id for a specific kill |                            |                                   | A kill with the given id              | 400 Bad Request: if any of the given ids are null 404 Not Found: if the given game or kill id does not match any in the database  |
+| **POST**        | `/game/<game_id>/kill`           | An id for a specific game                           | Request body of a killDTO. | Add a kill to the database        |                                       | 400 Bad Request: if the given id is null 404 Not Found: if the given game id does not match any in the database                   |
+| **PUT**         | `/game/<game_id>/kill/<kill_id>` | An id for a specific game An id for a specific kill | Request body of a userDTO. | Update the kill with the given id |                                       | 400 Bad Request: if the given id is null 404 Not Found: if the given game or kill id does not match any in the database           |
+| **DELETE**      | `/game/<game_id>/kill/<kill_id>` | An id for a specific game An id for a specific kill |                            | Delete the kill with the given id |                                       | 400 Bad Request: if the given id is null 404 Not Found: if the given game or kill id does not match any in the database           |
+
 ## Squad
 
 ## Mission
